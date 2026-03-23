@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Tracker - Система учета инцидентов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>🐛 Bug Tracker</h1>
+    
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="issues">📋 Инциденты</button>
+        <button class="tab-btn" data-tab="users">👥 Пользователи</button>
+        <button class="tab-btn" data-tab="statuses">🏷️ Статусы</button>
+    </div>
+    
+    <!-- Вкладка Инциденты -->
+    <div id="issues-tab" class="tab-content active">
+        <div class="header-actions">
+            <button id="show-add-issue-btn" class="btn-primary">➕ Создать инцидент</button>
+            <div class="filters">
+                <select id="filter-status">
+                    <option value="">Все статусы</option>
+                </select>
+                <select id="filter-assignee">
+                    <option value="">Все исполнители</option>
+                </select>
+                <select id="filter-priority">
+                    <option value="">Все приоритеты</option>
+                    <option value="low">Низкий</option>
+                    <option value="medium">Средний</option>
+                    <option value="high">Высокий</option>
+                    <option value="critical">Критический</option>
+                </select>
+                <button id="apply-filters" class="btn-secondary">Применить</button>
+                <button id="reset-filters" class="btn-secondary">Сбросить</button>
+            </div>
+        </div>
+        
+        <div id="issue-list" class="issue-list"></div>
+    </div>
+    
+    <!-- Вкладка Пользователи -->
+    <div id="users-tab" class="tab-content">
+        <div class="header-actions">
+            <button id="show-add-user-btn" class="btn-primary">➕ Добавить пользователя</button>
+        </div>
+        <div id="user-list" class="user-list"></div>
+    </div>
+    
+    <!-- Вкладка Статусы -->
+    <div id="statuses-tab" class="tab-content">
+        <div class="header-actions">
+            <button id="show-add-status-btn" class="btn-primary">➕ Добавить статус</button>
+        </div>
+        <div id="status-list" class="status-list"></div>
+    </div>
+    
+    <!-- Модальное окно для создания инцидента -->
+    <div id="issue-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Создать инцидент</h2>
+            <form id="issue-form">
+                <input type="text" id="issue-title" placeholder="Заголовок" required>
+                <textarea id="issue-desc" placeholder="Описание" rows="4" required></textarea>
+                <select id="issue-priority" required>
+                    <option value="">Выберите приоритет</option>
+                    <option value="low">Низкий</option>
+                    <option value="medium">Средний</option>
+                    <option value="high">Высокий</option>
+                    <option value="critical">Критический</option>
+                </select>
+                <select id="issue-status" required></select>
+                <select id="issue-assignee" required></select>
+                <button type="submit">Создать</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для добавления пользователя -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Добавить пользователя</h2>
+            <form id="user-form">
+                <input type="text" id="user-name" placeholder="Имя" required>
+                <input type="email" id="user-email" placeholder="Email" required>
+                <select id="user-role">
+                    <option value="developer">Разработчик</option>
+                    <option value="tester">Тестировщик</option>
+                    <option value="manager">Менеджер</option>
+                </select>
+                <button type="submit">Добавить</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для добавления статуса -->
+    <div id="status-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Добавить статус</h2>
+            <form id="status-form">
+                <input type="text" id="status-name" placeholder="Название статуса" required>
+                <select id="status-color">
+                    <option value="blue">Синий</option>
+                    <option value="green">Зеленый</option>
+                    <option value="orange">Оранжевый</option>
+                    <option value="purple">Фиолетовый</option>
+                    <option value="red">Красный</option>
+                    <option value="gray">Серый</option>
+                </select>
+                <button type="submit">Добавить</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>
